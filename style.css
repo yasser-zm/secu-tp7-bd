@@ -1,0 +1,96 @@
+/* style.css : feuille de style de la mini-application (exo 16) */
+
+/* police et marges de la page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #333;
+    margin: 40px;
+}
+
+/* carte blanche centrée qui contient le tableau ou le formulaire */
+.card {
+    max-width: 760px;
+    margin: 0 auto;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+/* tableau des personnes */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* en-tête du tableau : fond bleu, texte blanc */
+th {
+    background: #007bbd;
+    color: #fff;
+    padding: 14px 12px;
+    text-align: center;
+}
+
+/* cellules du tableau */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* colonnes n° et points centrées */
+td:nth-child(1), td:nth-child(4) {
+    text-align: center;
+}
+
+/* pied du tableau : nombre de lignes à gauche, total à droite */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f0f0f0;
+}
+
+/* zone des boutons alignés à droite */
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 12px;
+}
+
+/* style commun à tous les boutons (liens et input submit) */
+.btn {
+    display: inline-block;
+    padding: 6px 10px;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* couleur de chaque bouton */
+.btn-console { background: #bf9000; }
+.btn-delete  { background: #ff0000; }
+.btn-update  { background: #000000; }
+.btn-add     { background: #00b300; }
+.btn-cancel  { background: #ff0000; }
+
+/* formulaires (formAdd, formUpdate, formDelete) */
+.form-card {
+    max-width: 420px;
+    padding: 10px 24px 24px;
+}
+
+.form-card label {
+    display: inline-block;
+    width: 70px;
+}
+
+.form-card input[type="text"],
+.form-card input[type="number"] {
+    padding: 6px;
+    width: 250px;
+    border: 1px solid #aaa;
+}

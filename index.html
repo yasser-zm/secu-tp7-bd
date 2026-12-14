@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des personnes</title>
+    <!-- style de l'application (exo 16) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <!-- tableau des personnes : les lignes viennent de mysql via le script en bas de page -->
+        <table id="table_persons">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody id="table_body">
+                <tr><td colspan="4">Chargement...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- pied du tableau : nombre de lignes et total des points -->
+        <div class="table-footer">
+            <span><span id="nb_lignes">0</span> ligne(s)</span>
+            <span>Total point(s)= <span id="total_points">0</span></span>
+        </div>
+
+        <!-- boutons : chacun mène vers une page du schéma de l'exo 16 -->
+        <div class="buttons">
+            <!-- console : affiche le json de dataJson.php (retour avec le bouton précédent du navigateur) -->
+            <a href="dataJson.php" id="btn_console" class="btn btn-console">Console Tableau</a>
+            <a href="formDelete.php" id="btn_delete" class="btn btn-delete">Supprimer</a>
+            <a href="formUpdate.php" id="btn_update" class="btn btn-update">Modifier</a>
+            <a href="formAdd.php" id="btn_add" class="btn btn-add">Ajouter</a>
+        </div>
+    </div>
+
+    <script>
+        // charger les personnes depuis la base via dataJson.php
+        // (page dynamique qui affiche autant de lignes que la table : voir slides 73-74)
+        async function chargerPersonnes() {
+            const tbody = document.getElementById("table_body");
+            try {
+                // appel à dataJson.php (lit la table person avec pdo : voir slides 82-84)
+                const reponse = await fetch("dataJson.php");
+                if (!reponse.ok) {
+                    throw new Error("erreur http " + reponse.status);
+                }
+                const personnes = await reponse.json();
+
+                // vider le tableau puis ajouter une ligne par personne
+                tbody.innerHTML = "";
+                let total = 0;
+                for (const p of personnes) {
+                    const tr = document.createElement("tr");
+                    // textContent (et pas innerHTML) pour éviter l'injection de html
+                    for (const valeur of [p.id, p.nom, p.prenom, p.points]) {
+                        const td = document.createElement("td");
+                        td.textContent = valeur;
+                        tr.appendChild(td);
+                    }
+                    tbody.appendChild(tr);
+                    total += Number(p.points);
+                }
+
+                // mettre à jour le pied du tableau (nombre de lignes et total des points)
+                document.getElementById("nb_lignes").textContent = personnes.length;
+                document.getElementById("total_points").textContent = Math.round(total * 100) / 100;
+            } catch (erreur) {
+                tbody.innerHTML = "";
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 4;
+                td.textContent = "Impossible de charger les données (mysql démarré ? dataJson.php accessible ?)";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            }
+        }
+
+        // lancer le chargement quand la page s'affiche
+        chargerPersonnes();
+    </script>
+</body>
+</html>
